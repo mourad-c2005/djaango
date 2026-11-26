@@ -33,6 +33,11 @@ class Appointment(models.Model):
         "AccountApp.Patient", on_delete=models.CASCADE
     )
 
+    def __str__(self):
+        patient_name = self.patient.get_full_name() or self.patient.username
+        doctor_name = self.doctor.get_full_name() or self.doctor.username
+        return f"{patient_name} -> {doctor_name} ({self.appointment_date:%Y-%m-%d %H:%M})"
+
     def clean(self):
         super().clean()
         if self.appointment_date is None:
