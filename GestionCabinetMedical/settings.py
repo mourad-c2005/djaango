@@ -39,6 +39,8 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     'AccountApp',
     'AppointmentApp',
+    "rest_framework",
+    "api",
 ]
 AUTH_USER_MODEL = 'AccountApp.User'
 

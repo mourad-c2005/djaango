@@ -20,8 +20,14 @@ class DoctorAdmin(admin.ModelAdmin):
 	ordering = ("last_name",)
 	fieldsets = (
 		("Compte", {"fields": ("username", "first_name", "last_name", "email")}),
-		("Medecin", {"fields": ("license_number", "phone", "specialties")}),
+		("Médecin", {"fields": ("license_number", "phone", "specialties")}),
 	)
+
+	def save_model(self, request, obj, form, change):
+		super().save_model(request, obj, form, change)
+		if not change:
+			obj.set_unusable_password()
+			obj.save(update_fields=("password",))
 
 
 @admin.register(Patient)
@@ -34,6 +40,12 @@ class PatientAdmin(admin.ModelAdmin):
 		("Compte", {"fields": ("username", "first_name", "last_name", "email")}),
 		("Patient", {"fields": ("national_id", "phone", "birth_date")}),
 	)
+
+	def save_model(self, request, obj, form, change):
+		super().save_model(request, obj, form, change)
+		if not change:
+			obj.set_unusable_password()
+			obj.save(update_fields=("password",))
 
 
 @admin.register(User)

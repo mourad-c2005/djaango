@@ -197,7 +197,7 @@ for i, (d_idx, p_idx, hours_offset, status) in enumerate(appointment_specs, star
         created_count += 1
 
 
-secretaires_group, _ = Group.objects.get_or_create(name="Secretaires")
+secretaires_group, _ = Group.objects.get_or_create(name="Secrétaires")
 secretaires_group.permissions.clear()
 
 perm_targets = [
@@ -246,6 +246,6 @@ print("Specialties:", Specialty.objects.count())
 print("Doctors:", Doctor.objects.count())
 print("Patients:", Patient.objects.count())
 print("Appointments:", Appointment.objects.count(), "(created this run:", created_count, ")")
-print("Group Secretaires exists:", Group.objects.filter(name="Secretaires").exists())
+print("Group Secrétaires exists:", Group.objects.filter(name="Secrétaires").exists())
 print("User secretaire1 exists:", User.objects.filter(username="secretaire1").exists())
 print("Superusers:", User.objects.filter(is_superuser=True).count())

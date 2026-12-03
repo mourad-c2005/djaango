@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Médecins</title></head>
+<body>
+  <h1>Médecins</h1>
+  <ul>
+    {% for medecin in medecins %}
+      <li>
+        <a href="{% url 'detail_medecin' medecin.pk %}">{{ medecin.get_full_name|default:medecin.username }}</a>
+        — Spécialités :
+        {% for specialty in medecin.specialties.all %}
+          {{ specialty.name }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+          Aucune spécialité
+        {% endfor %}
+      </li>
+    {% empty %}
+      <li>Aucun médecin.</li>
+    {% endfor %}
+  </ul>
+  <p><a href="{% url 'liste_patients' %}">Patients</a> · <a href="{% url 'liste_rdv' %}">Rendez-vous</a></p>
+</body>
+</html>

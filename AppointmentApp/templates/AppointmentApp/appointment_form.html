@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Rendez-vous</title></head>
+<body>
+  <h1>Rendez-vous</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer</button>
+  </form>
+  <a href="{% url 'mes_rdv' view.kwargs.patient_id %}">Retour</a>
+</body>
+</html>

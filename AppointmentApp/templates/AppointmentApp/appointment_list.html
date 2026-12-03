@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Rendez-vous</title></head>
+<body>
+  <h1>Rendez-vous</h1>
+  <ul>
+    {% for rdv in rendez_vous %}
+      <li>
+        {{ rdv.appointment_date|date:"d/m/Y H:i" }} —
+        {{ rdv.doctor.get_full_name|default:rdv.doctor.username }} —
+        {{ rdv.patient.get_full_name|default:rdv.patient.username }} —
+        {{ rdv.get_status_display }}
+        <a href="{% url 'detail_rdv' rdv.pk %}">Détails</a>
+      </li>
+    {% empty %}<li>Aucun rendez-vous.</li>{% endfor %}
+  </ul>
+</body>
+</html>

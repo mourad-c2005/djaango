@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Rendez-vous filtrés</title></head>
+<body>
+  <h1>Rendez-vous — {{ status }}</h1>
+  <ul>
+    {% for rdv in rendez_vous %}
+      <li>{{ rdv.appointment_date|date:"d/m/Y H:i" }} — {{ rdv.doctor }} — {{ rdv.patient }} — {{ rdv.get_status_display }}</li>
+    {% empty %}<li>Aucun rendez-vous pour ce statut.</li>{% endfor %}
+  </ul>
+</body>
+</html>

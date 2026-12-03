@@ -14,7 +14,7 @@ class DateRangeFilter(admin.SimpleListFilter):
 		return (
 			("today", "Aujourd'hui"),
 			("week", "Cette semaine"),
-			("upcoming", "A venir"),
+			("upcoming", "À venir"),
 		)
 
 	def queryset(self, request, queryset):
@@ -25,8 +25,9 @@ class DateRangeFilter(admin.SimpleListFilter):
 		if value == "today":
 			return queryset.filter(appointment_date__date=today)
 		if value == "week":
-			week_end = today + timedelta(days=7)
-			return queryset.filter(appointment_date__date__gte=today, appointment_date__date__lt=week_end)
+			week_start = today - timedelta(days=today.weekday())
+			week_end = week_start + timedelta(days=7)
+			return queryset.filter(appointment_date__date__gte=week_start, appointment_date__date__lt=week_end)
 		if value == "upcoming":
 			return queryset.filter(appointment_date__gt=now)
 		return queryset
@@ -58,11 +59,11 @@ class AppointmentAdmin(admin.ModelAdmin):
 		("Suivi", {"fields": ("created_at", "updated_at")}),
 	)
 
-	@admin.action(description="Confirmer les rendez-vous selectionnes")
+	@admin.action(description="Confirmer les rendez-vous sélectionnés")
 	def confirm_selected(self, request, queryset):
 		queryset.update(status=Appointment.Status.CONFIRMED)
 
-	@admin.action(description="Annuler les rendez-vous selectionnes")
+	@admin.action(description="Annuler les rendez-vous sélectionnés")
 	def cancel_selected(self, request, queryset):
 		queryset.update(status=Appointment.Status.CANCELLED)
 
